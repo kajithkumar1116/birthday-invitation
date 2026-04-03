@@ -1,0 +1,44 @@
+[id="animated-text"]{
+    color: gold;  
+   background-color:dodgerblue ;  
+}
+[id=hi]{
+    color: aquamarine;
+}
+video{
+border-width: 10px;
+    border-style:double;
+    border-color:maroon;
+}
+#loc {
+  font-family:great vibes,;
+}
+[id="hb"]{
+  background: transparent;
+}
+/*  font-family:great vibes,cursive; 
+
+  <script>
+    // Confetti Logic
+    const confettiContainer = document.getElementById('confetti-container');
+    for (let i = 0; i < 100; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = `${Math.random() * 100}%`;
+      confetti.style.animationDelay = `${Math.random() * 5}s`;
+      confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+      confettiContainer.appendChild(confetti);
+    }
+
+    // Letter-by-letter animation
+    const hiBroText = "Krishna & Karishma's Birthday";
+    const hiBroElement = document.getElementById('hi');
+    hiBroElement.style.textAlign = 'center';
+    
+    hiBroText.split('').forEach((letter, i) => {
+      const span = document.createElement('span');
+      span.textContent = letter === " " ? "\u00A0" : letter;
+      span.style.animationDelay = `${i * 0.1}s`;
+      hiBroElement.appendChild(span);
+    });
+  </script>*/

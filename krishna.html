@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Invitation - Combined</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./krishna.css">
+  <style>
+    /* --- STYLING FROM FIRST CODE (KRISHNA & KARISHMA) --- */
+    body {
+      background-image: url('https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=2070&auto=format&fit=crop'); 
+      background-size: cover;
+      background-attachment: fixed;
+      animation: bg-animation 20s ease infinite;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      color: #333;
+      font-family: 'Arial', sans-serif;
+    }
+
+    @keyframes bg-animation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: orange;
+      border-radius: 50%;
+      z-index: 999;
+      pointer-events: none;
+      animation: fall 4s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    #animated-text {
+      animation: slide-in 2s ease-out;
+    }
+
+    @keyframes slide-in {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    #hi span {
+      opacity: 0;
+      animation: appear 0.5s forwards;
+      display: inline-block;
+    }
+
+    @keyframes appear {
+      to { opacity: 1; }
+    }
+
+    .image-gallery {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .image-gallery img {
+      margin: 10px;
+      border: 5px solid white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+
+    .image-gallery img:hover {
+      transform: scale(1.1);
+    }
+
+    .download-btn {
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #ff4757;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .download-btn:hover {
+      background-color: #ff6b81;
+    }
+
+    /* --- STYLING FROM SECOND CODE (ADVIKA) --- */
+    .advika-root {
+        --primary-text-color: #333333;
+        --accent-color: #C07960;
+        --serif-font: 'Great Vibes', cursive;
+        --sans-serif-font: 'Poppins', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 50px 0;
+    }
+
+    .invitation-card {
+        background-color: #FFFFFF;
+        width: 90%;
+        max-width: 600px;
+        padding: 40px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .invitation-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100px;
+        background-image: 
+            radial-gradient(circle at 10% 20%, rgba(246, 196, 187, 0.3) 0%, rgba(246, 196, 187, 0) 60%),
+            radial-gradient(circle at 90% 10%, rgba(246, 196, 187, 0.2) 0%, rgba(246, 196, 187, 0) 50%);
+    }
+
+    .balloon-bunch-left, .balloon-bunch-right {
+        position: absolute;
+        top: 100px;
+        width: 130px;
+        height: 250px;
+        pointer-events: none;
+    }
+    .balloon-bunch-left { left: 10px; }
+    .balloon-bunch-right { right: 10px; }
+
+    .star-accent {
+        color: #EBC075;
+        font-size: 14px;
+        position: absolute;
+    }
+    .bunch-left .star-accent { top: 40px; left: 35px; }
+    .bunch-right .star-accent { top: 130px; right: 15px; }
+
+    .header-text {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 500;
+        color: #333;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 14px;
+        margin-bottom: 25px;
+        position: relative;
+    }
+
+    .name-container {
+        position: relative;
+        display: inline-block;
+        margin-bottom: -15px;
+    }
+
+    .name-text-advika {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        font-size: 38px;
+        color: #C07960;
+        margin: 0;
+    }
+
+    .ordinal-th {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        font-size: 18px;
+        color: #C07960;
+        position: absolute;
+        top: 5px;
+        right: -25px;
+    }
+
+    .birthday-party-text {
+        font-family: 'Great Vibes', cursive;
+        font-size: 68px;
+        color: #C07960;
+        margin: 10px 0 30px 0;
+        line-height: 1;
+    }
+
+    .date-time-details {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        color: #333;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-size: 18px;
+        margin-bottom: 30px;
+    }
+
+    .venue-details {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        color: #C07960;
+        text-transform: uppercase;
+        font-size: 15px;
+        line-height: 1.6;
+        letter-spacing: 1px;
+        max-width: 80%;
+        margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="confetti-container"></div>
+
+  <hr>
+  <h1 id="animated-text"><center>BIRTHDAY INVITATION</center></h1>
+  <hr>
+  <h1 id="hi"></h1> 
+
+  <hr>
+  
+  <center> 
+    <iframe src="https://media.tenor.com/q4ZRwvAGAj4AAAAi/welcome-we-welcome-you.gif" frameborder="0" height="500" width="500"></iframe>
+  </center>
+
+  <div class="image-gallery">
+    <img src="./WhatsApp Image 2026-04-02 at 10.36.15 PM.jpeg" alt="1" height="150" width="200">
+    <img src="./WhatsApp Image 2026-04-02 at 10.36.15 PM (1).jpeg" alt="2" height="150" width="200">
+    <img src="./WhatsApp Image 2026-04-02 at 10.36.01 PM.jpeg" alt="3" height="150" width="200">
+    <img src="./WhatsApp Image 2026-04-02 at 10.36.09 PM.jpeg" alt="4" height="150" width="200">
+    <img src="./WhatsApp Image 2026-04-02 at 10.36.14 PM.jpeg" alt="5" height="150" width="200">
+    <img src="./WhatsApp Image 2026-04-02 at 10.36.16 PM (1).jpeg" alt="6" height="150" width="200">
+
+    <br>
+    <center>
+      <video src="./krishan birthdays.mp4" controls height="600" width="800" autoplay></video>
+    </center>
+    <br>
+
+    <img src="./WhatsApp Image 2026-04-02 at 10.36.1111 PM.jpeg" alt="7" height="150" width="200">
+    <img src="./WhatsApp Image 2026-04-02 at 10.36.16 PM.jpeg" alt="8" height="150" width="200">
+    <img src="./WhatsApp Image 2026-04-02 at 10.36.12 PM.jpeg" alt="9" height="150" width="200">
+    <img src="./WhatsApp Image 2026-04-02 at 10.36.13 PM (1).jpeg" alt="10" height="150" width="200">
+    <img src="./WhatsApp Image 2026-04-02 at 10.36.1112PM.jpeg" alt="11" height="150" width="200">
+    <img src="./WhatsApp Image 2026-04-02 at 10.36.13 PM.jpeg" alt="12" height="150" width="200">
+  </div>
+
+  <center>
+    <a href="./krishan birthdays.mp4" download="krishna birthday">
+      <button class="download-btn">Download Video</button>
+    </a>
+  </center>
+
+  <div class="advika-root">
+    <div class="invitation-card">
+        <div class="balloon-bunch-left bunch-left">
+            <svg class="balloon-icon" width="130" height="250" viewBox="0 0 130 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="35" fill="#F6C4BB"/>
+                <circle cx="85" cy="85" r="35" fill="#F6C4BB"/>
+                <circle cx="40" cy="115" r="35" fill="#F6C4BB"/>
+                <circle cx="75" cy="145" r="35" fill="#F6C4BB"/>
+                <path d="M40 150 Q 50 180, 50 210" stroke="#F6C4BB" stroke-width="1.5"/>
+                <path d="M50 85 Q 60 180, 50 210" stroke="#F6C4BB" stroke-width="1.5"/>
+                <path d="M75 180 Q 70 200, 50 210" stroke="#F6C4BB" stroke-width="1.5"/>
+                <path d="M85 120 Q 80 180, 50 210" stroke="#F6C4BB" stroke-width="1.5"/>
+                <path d="M35 210 C 20 200, 15 230, 30 240 C 45 230, 40 200, 35 210 Z M65 210 C 80 200, 85 230, 70 240 C 55 230, 60 200, 65 210 Z" fill="#F6C4BB" opacity="0.7"/>
+            </svg>
+            <span class="star-accent">★</span>
+        </div>
+
+        <div class="balloon-bunch-right bunch-right">
+            <svg class="balloon-icon" width="130" height="250" viewBox="0 0 130 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="80" cy="50" r="35" fill="#F6C4BB"/>
+                <circle cx="45" cy="85" r="35" fill="#F6C4BB"/>
+                <circle cx="90" cy="115" r="35" fill="#F6C4BB"/>
+                <circle cx="55" cy="145" r="35" fill="#F6C4BB"/>
+                <path d="M55 180 Q 60 200, 80 210" stroke="#F6C4BB" stroke-width="1.5"/>
+                <path d="M45 120 Q 50 180, 80 210" stroke="#F6C4BB" stroke-width="1.5"/>
+                <path d="M80 85 Q 70 180, 80 210" stroke="#F6C4BB" stroke-width="1.5"/>
+                <path d="M90 150 Q 80 180, 80 210" stroke="#F6C4BB" stroke-width="1.5"/>
+                <path d="M65 210 C 50 200, 45 230, 60 240 C 75 230, 70 200, 65 210 Z M95 210 C 110 200, 115 230, 100 240 C 85 230, 90 200, 95 210 Z" fill="#F6C4BB" opacity="0.7"/>
+            </svg>
+            <span class="star-accent">★</span>
+        </div>
+
+        <div class="header-text"><b>Please join us for</b></div>
+        
+        <div class="name-container">
+            <h1 class="name-text-advika">Krishna's 1</h1>
+            <span class="ordinal-th">st</span>
+        </div>
+        
+        <div class="birthday-party-text">Birthday Party</div>
+        
+        <div class="date-time-details">
+            Tuesday, 07 April<br>
+            At 06:30 PM
+        </div>
+        
+        <div class="venue-details">
+            At our residence,<br>
+            Near Sri Ram Colony,Jalpally<br>
+            bus no : 95K <br>
+            COntact : 8639029348
+        </div>
+    </div>
+  </div>
+
+  <br>
+  <hr>
+  <h2 id="loc"><center>📍 LOCATION DETAILS</center></h2>
+  <p><center><h1 style="margin:0;">👇</h1></center></p>
+  <center>
+    <a href="http://maps.google.com/?q=YourLocation" target="_blank" style="font-size: 24px; font-weight: bold; color: blue;">CLICK ON THIS FOR LOCATION</a>
+  </center>
+  <br>
+  <br>
+
+<script>
+    // Confetti Logic
+    const confettiContainer = document.getElementById('confetti-container');
+    for (let i = 0; i < 100; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = `${Math.random() * 100}%`;
+      confetti.style.animationDelay = `${Math.random() * 5}s`;
+      confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+      confettiContainer.appendChild(confetti);
+    }
+
+    // Letter-by-letter animation
+    const hiBroText = "Krishna & Karishma's Birthday";
+    const hiBroElement = document.getElementById('hi');
+    hiBroElement.style.textAlign = 'center';
+    
+    // --- UPDATED FONT STYLE HERE ---
+    hiBroElement.style.fontFamily = "'Great Vibes', cursive";
+    hiBroElement.style.fontSize = "50px"; // Optional: adjust size as Great Vibes can appear smaller
+    
+    hiBroText.split('').forEach((letter, i) => {
+      const span = document.createElement('span');
+      span.textContent = letter === " " ? "\u00A0" : letter;
+      span.style.animationDelay = `${i * 0.1}s`;
+      hiBroElement.appendChild(span);
+    });
+  </script>
+</body>
+</html>
